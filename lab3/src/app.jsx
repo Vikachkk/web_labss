@@ -1,62 +1,53 @@
-import { useState } from 'react' //"память" React
-import './App.css'               //стили
+import { useState } from 'react'
+import axios from 'axios' // HTTP-библиотека вместо fetch 
+import './App.css'
 
 function App() {
-  //память
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(false);
+  // память компонента: посты, статус загрузки, текст ошибки
+  const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  //загрузка
   const loadPosts = async () => {
-    setLoading(true);
-
+    setLoading(true)
+    setError('')
     try {
-      const response = await fetch('https://jsonplaceholder.typicode.com/posts');
-
-      //всё ли ок, проверкк
-      if (!response.ok) {
-        throw new Error('Ошибка сети');
-      }
-
-      const data = await response.json();
-
-      //данные в память
-      setPosts(data);
-
-    } catch (error) {
-      //если инет упал
-      console.error('Произошла ошибка:', error);
-
+      const response = await axios.get('https://jsonplaceholder.typicode.com/posts')
+      setPosts(response.data)
+    } catch (err) {
+      console.error('Произошла ошибка:', err)
+      setError('Не удалось загрузить данные. Проверьте интернет и попробуйте снова.')
     } finally {
-      //если всё ок или если была ошибка - выкл режим загрузки
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
-  //отрисовка
   return (
     <main className="container">
-      <h1> Каталог постов (React)</h1>
-      <p>Нажми на кнопку, чтобы загрузить данные с сервера</p>
+      <header className="page-header">
+        <h1>Каталог постов</h1>
+        <p>Нажми на кнопку, чтобы загрузить данные с сервера.</p>
+      </header>
 
-      {/*вызывает функцию loadPosts, если loading=true, она блокируется */}
       <button onClick={loadPosts} disabled={loading}>
-        {loading ? 'Загрузка..' : 'Загрузить посты'}
+        {loading ? 'Загрузка...' : 'Загрузить посты'}
       </button>
 
-      <section className="posts-container">
+      {error && <p className="error" role="alert">{error}</p>}
 
-        {/* если в памяти есть данные,проходим циклом и рисуем карточки */}
+      {/* перечень однотипных элементов — семантически список ul, каждый элемент — li */}
+      <ul className="posts-container">
         {posts.map(post => (
-          <article key={post.id} className="post-card">
-            <h3>{post.title}</h3>
-            <p>{post.body}</p>
-          </article>
+          <li key={post.id}>
+            <article className="post-card">
+              <h3>{post.title}</h3>
+              <p>{post.body}</p>
+            </article>
+          </li>
         ))}
-
-      </section>
+      </ul>
     </main>
   )
 }
 
-export default App //доступ для всего приложения
+export default App

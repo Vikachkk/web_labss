@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f6f1e7;
+  color: #1c1917;
+}
+
+html {
+  scrollbar-color: #0b57d0 #e7ddc9;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e7ddc9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0b57d0;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0842a0;
+}

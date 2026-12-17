@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оркестратор микрофронтендов (single-spa)</title>
+</head>
+<body>
+  <header class="shell-header">
+    <p class="shell-title">🏬 Оркестратор single-spa</p>
+    <nav aria-label="Микрофронтенды">
+      <ul class="menu">
+        <li><a href="/" data-spa-link>Главная</a></li>
+        <li><a href="/react" data-spa-link>React (лаб. 3)</a></li>
+        <li><a href="/vue" data-spa-link>Vue (лаб. 4)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="home">
+    <h1>Добро пожаловать в оркестратор</h1>
+    <p>
+      Это оболочка single-spa: она не содержит собственной логики постов,
+      а подключает готовые приложения как микрофронтенды.
+      Выберите этаж в меню выше.
+    </p>
+  </section>
+
+  <!-- Контейнер, в который микрофронтенды монтируются сами -->
+  <div id="mf-host" class="mf-host"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

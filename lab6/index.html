@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab6 · SSO-аутентификация</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔐%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="shell-header">
+    <p class="shell-title">Lab6 · Single Sign-On</p>
+    <nav aria-label="Приложения">
+      <ul class="menu">
+        <li><a href="/" data-link>Кабинет</a></li>
+        <li><a href="/app2" data-link>Витрина сессии</a></li>
+      </ul>
+    </nav>
+    <div class="session-slot">
+      <span id="session-badge" class="badge" hidden></span>
+      <button id="nav-logout" class="btn btn-ghost" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main id="view" class="view"></main>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
